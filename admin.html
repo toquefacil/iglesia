@@ -103,7 +103,6 @@
     const btn = document.getElementById("btnGuardar");
     const estado = document.getElementById("estado");
 
-    // Carga los valores actuales si existen
     fetch("./versiculo.json?t=" + Date.now())
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
