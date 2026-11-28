@@ -1,18 +1,44 @@
 <script>
-  document.getElementById("formAdmin").addEventListener("submit", async (e) => {
+  const formAdmin = document.getElementById("formAdmin");
+  const estadoMsg = document.getElementById("estadoMsg"); // opcional: un <p id="estadoMsg"></p>
+
+  formAdmin.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const res = await fetch("https://versiculo-api.pensarenanimacion.workers.dev", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        clave: document.getElementById("clave").value,
-        versiculo: document.getElementById("versiculo").value,
-        resumen: document.getElementById("resumen").value
-      })
-    });
+    const btn = formAdmin.querySelector('button[type="submit"]');
+    if (btn) btn.disabled = true;
+    if (estadoMsg) estadoMsg.textContent = "Guardando cambios...";
 
-    const data = await res.json();
-    // aquí muestra el mensaje de éxito o error
+    try {
+      const res = await fetch("https://versiculo-api.pensarenanimacion.workers.dev", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          clave: document.getElementById("clave").value.trim(),
+          versiculo: document.getElementById("versiculo").value.trim(),
+          resumen: document.getElementById("resumen").value.trim()
+        })
+      });
+
+      const data = await res.json();
+
+      if (!res.ok || !data.ok) {
+        const msgError = data.error || "No se pudo actualizar versiculo.json";
+        if (estadoMsg) estadoMsg.textContent = `Error: ${msgError}`;
+        alert(`Error: ${msgError}`);
+        return;
+      }
+
+      const textoExito = `Actualizado correctamente (${data.fecha})`;
+      if (estadoMsg) estadoMsg.textContent = textoExito;
+      alert(textoExito);
+      formAdmin.reset();
+    } catch (err) {
+      const textoRed = `Error de conexión: ${err.message}`;
+      if (estadoMsg) estadoMsg.textContent = textoRed;
+      alert(textoRed);
+    } finally {
+      if (btn) btn.disabled = false;
+    }
   });
 </script>
