@@ -1,1 +1,18 @@
+<script>
+  document.getElementById("formAdmin").addEventListener("submit", async (e) => {
+    e.preventDefault();
 
+    const res = await fetch("https://versiculo-api.pensarenanimacion.workers.dev", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        clave: document.getElementById("clave").value,
+        versiculo: document.getElementById("versiculo").value,
+        resumen: document.getElementById("resumen").value
+      })
+    });
+
+    const data = await res.json();
+    // aquí muestra el mensaje de éxito o error
+  });
+</script>
