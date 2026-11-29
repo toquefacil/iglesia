@@ -103,7 +103,7 @@
     const btn = document.getElementById("btnGuardar");
     const estado = document.getElementById("estado");
 
-    fetch("./versiculo.json?t=" + Date.now())
+    fetch("versiculo.json?t=" + Date.now())
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d) return;
