@@ -116,23 +116,28 @@
       e.preventDefault();
       btn.disabled = true;
       estado.textContent = "Guardando...";
-
       try {
         const res = await fetch(WORKER_URL, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            versiculo: document.getElementById("versiculo").value,
-            resumen: document.getElementById("resumen").value,
-            clave: document.getElementById("clave").value
-          })
+            versiculo: document.getElementById("versiculo").value.trim(),
+            resumen: document.getElementById("resumen").value.trim(),
+            clave: document.getElementById("clave").value.trim(),
+          }),
         });
         const data = await res.json();
-        if (!res.ok) throw new Error(data.error || "No se pudo guardar");
+        if (!res.ok) {
+          throw new Error(
+            `${data.error || "Error"} | status: ${data.status || res.status} | detalle: ${data.detalle || ""}`
+          );
+        }
         estado.textContent = "Guardado. Puede tardar unos segundos en verse en la página pública.";
       } catch (err) {
         estado.textContent = "Error: " + err.message;
-      } finally {
+      }
+
+       finally {
         btn.disabled = false;
       }
     });
